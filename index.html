@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPN Services Price List - USD & PKR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        wood: {
+                            50: '#faf6f1',
+                            100: '#f2e6d9',
+                            200: '#e6cbb0',
+                            300: '#d4a87f',
+                            400: '#c6864f',
+                            500: '#a65f29',
+                            600: '#854a21',
+                            700: '#663a1e',
+                            800: '#52311b',
+                            900: '#432a19',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 69, 19, 0.1);
+        }
+        .dark .glass-panel {
+            background: rgba(62, 39, 35, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hover-row:hover {
+            background: rgba(166, 95, 41, 0.05);
+        }
+        .dark .hover-row:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f2e6d9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a65f29;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #3e2723;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #c6864f;
+        }
+        .price-tag {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-wood-50 dark:bg-wood-900 text-wood-900 dark:text-wood-100 transition-colors duration-300 min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 glass-panel shadow-sm border-b border-wood-200 dark:border-wood-800">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-wood-600 to-wood-800 dark:from-wood-400 dark:to-wood-600 flex items-center justify-center text-white shadow-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-wood-800 dark:text-wood-100">VPN Price Comparison</h1>
+                    <p class="text-sm text-wood-600 dark:text-wood-400">Complete list with USD & Pakistani Rupee (PKR) prices</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-wood-100 dark:bg-wood-800 text-xs font-medium text-wood-700 dark:text-wood-300">
+                    <span>Exchange Rate:</span>
+                    <span class="font-bold">1 USD = 280 PKR</span>
+                </div>
+                
+                <button onclick="toggleTheme()" class="p-2 rounded-full bg-wood-200 dark:bg-wood-800 hover:bg-wood-300 dark:hover:bg-wood-700 transition-colors">
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <!-- Search Bar -->
+        <div class="mb-6">
+            <div class="relative max-w-md">
+                <input type="text" id="searchInput" placeholder="Search VPN by name..." 
+                    class="pl-10 pr-4 py-3 rounded-xl border border-wood-300 dark:border-wood-700 bg-white dark:bg-wood-800 focus:ring-2 focus:ring-wood-500 outline-none w-full transition-all shadow-sm"
+                    onkeyup="filterTable()">
+                <svg class="w-5 h-5 absolute left-3 top-3.5 text-wood-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="glass-panel rounded-2xl shadow-xl overflow-hidden border border-wood-200 dark:border-wood-800">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-wood-100 dark:bg-wood-800 text-wood-900 dark:text-wood-100 border-b border-wood-200 dark:border-wood-700">
+                            <th class="p-4 font-bold text-sm uppercase tracking-wider">VPN Name</th>
+                            <th class="p-4 font-bold text-sm uppercase tracking-wider">Duration/Plan</th>
+                            <th class="p-4 font-bold text-sm uppercase tracking-wider text-right">USD Price</th>
+                            <th class="p-4 font-bold text-sm uppercase tracking-wider text-right">PKR Price</th>
+                            <th class="p-4 font-bold text-sm uppercase tracking-wider">Website</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vpnTableBody" class="divide-y divide-wood-200 dark:divide-wood-800">
+                        <!-- Data populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="noResults" class="hidden p-8 text-center text-wood-500 dark:text-wood-400">
+                <div class="text-4xl mb-2">🔍</div>
+                <p>No VPNs found matching your search.</p>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-wood-600 dark:text-wood-400">
+            <div class="p-4 rounded-lg bg-wood-100 dark:bg-wood-800/50 border border-wood-200 dark:border-wood-700">
+                <span class="font-bold">Note:</span> Prices are approximate and subject to change. PKR rates calculated at 1 USD = 280 PKR. € (EUR) and £ (GBP) prices are converted to USD first (1€ ≈ $1.08, 1£ ≈ $1.25).
+            </div>
+            <div class="p-4 rounded-lg bg-wood-100 dark:bg-wood-800/50 border border-wood-200 dark:border-wood-700 text-right">
+                <span class="inline-flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                    <span>Unlimited Devices</span>
+                </span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Exchange rates (approximate)
+        const RATES = {
+            USD: 280,
+            EUR: 302,  // 1.08 * 280
+            GBP: 350   // 1.25 * 280
+        };
+
+        // VPN Data (Alphabetically sorted)
+        const vpnData = [
+            { name: "Air VPN", price: "99€/3 Years", usd: 99 * 1.08, duration: "3 Years", website: "airvpn.org", currency: "EUR" },
+            { name: "Avira", price: "$78/1 Year", usd: 78, duration: "1 Year", website: "avira.com" },
+            { name: "AVG VPN", price: "$135/3 Years", usd: 135, duration: "3 Years", website: "avg.com/vpn" },
+            { name: "BitDefender", price: "$35/1 Year", usd: 35, duration: "1 Year", website: "bitdefender.com" },
+            { name: "Browsec", price: "$48/2 Years", usd: 48, duration: "2 Years", website: "browsec.com" },
+            { name: "Cactus VPN", price: "$70/32 Months", usd: 70, duration: "32 Months", website: "cactusvpn.com" },
+            { name: "CyberGhost VPN", price: "$57/2 Years", usd: 57, duration: "2 Years", website: "cyberghostvpn.com" },
+            { name: "Express VPN", price: "$78.18/28 Months", usd: 78.18, duration: "28 Months", website: "expressvpn.com" },
+            { name: "Fastest VPN", price: "$20/2 Years, $40/Lifetime", usd: 20, duration: "2 Years", website: "fastestvpn.com", note: "$40 Lifetime" },
+            { name: "Fly VPN", price: "$120/2 Years", usd: 120, duration: "2 Years", website: "flyvpn.com" },
+            { name: "Hide.me", price: "$70/2 Years", usd: 70, duration: "2 Years", website: "hide.me" },
+            { name: "HideMyAss VPN", price: "$108/3 Years", usd: 108, duration: "3 Years", website: "hidemyass.com" },
+            { name: "Hotspot Shield", price: "$8/Month", usd: 8, duration: "Monthly", website: "hotspotshield.com" },
+            { name: "IPVanish VPN", price: "$47/1 Year", usd: 47, duration: "1 Year", website: "ipvanish.com", unlimited: true },
+            { name: "iProVPN", price: "$20/1 Year", usd: 20, duration: "1 Year", website: "iprovpn.com", note: "$6/Mo option" },
+            { name: "IShosting", price: "$7/Month", usd: 7, duration: "Monthly", website: "ishosting.com" },
+            { name: "IVPN", price: "$60/1 Year", usd: 60, duration: "1 Year", website: "ivpn.net", note: "Multiple plans available" },
+            { name: "Ivacy VPN", price: "$54/2 Years", usd: 54, duration: "2 Years", website: "ivacy.com", note: "$102/5 Yrs" },
+            { name: "LE-VPN", price: "$80/3 Years", usd: 80, duration: "3 Years", website: "le-vpn.com" },
+            { name: "Mullvad VPN", price: "$6/Month", usd: 6, duration: "Monthly", website: "mullvad.net" },
+            { name: "Namecheap VPN", price: "$12/1 Year", usd: 12, duration: "1 Year", website: "namecheap.com/vpn", note: "$68/3 Yrs" },
+            { name: "Netflix VPN", price: "$60/2 Years", usd: 60, duration: "2 Years", website: "netflixvpn.com" },
+            { name: "NextDNS.io", price: "$20/Year", usd: 20, duration: "1 Year", website: "nextdns.io", note: "$2/Mo option" },
+            { name: "Nord VPN", price: "$82/2 Years", usd: 82, duration: "2 Years", website: "nordvpn.com" },
+            { name: "NordLayer VPN", price: "$8/Month", usd: 8, duration: "Monthly", website: "nordlayer.com" },
+            { name: "OVPN", price: "$60/1 Year", usd: 60, duration: "1 Year", website: "ovpn.com", note: "$152/3 Yrs" },
+            { name: "Panda VPN", price: "$40/1 Year", usd: 40, duration: "1 Year", website: "pandavpnpro.com" },
+            { name: "Plus.Award-VPN", price: "£49/1 Year", usd: 49 * 1.25, duration: "1 Year", website: "awardvpn.com", currency: "GBP" },
+            { name: "Private Internet Access", price: "$79/3 Years", usd: 79, duration: "3 Years", website: "privateinternetaccess.com" },
+            { name: "Private VPN", price: "$72/3 Years", usd: 72, duration: "3 Years", website: "privatevpn.com" },
+            { name: "Privado VPN", price: "$16/1 Year", usd: 16, duration: "1 Year", website: "privadovpn.com", note: "$27/2 Yrs" },
+            { name: "Proton VPN", price: "$72/2 Years", usd: 72, duration: "2 Years", website: "protonvpn.com" },
+            { name: "Pure VPN", price: "$58/27 Months", usd: 58, duration: "27 Months", website: "purevpn.com" },
+            { name: "SafeShell VPN", price: "$60/1 Year", usd: 60, duration: "1 Year", website: "safeshellvpn.com", note: "$17/3 Mo" },
+            { name: "Smart DNS Proxy", price: "$55/1 Year", usd: 55, duration: "1 Year", website: "smartdnsproxy.com", note: "Multiple plans" },
+            { name: "Smarty DNS", price: "$50/1 Year", usd: 50, duration: "1 Year", website: "smartydns.com" },
+            { name: "Strong VPN", price: "$48/1 Year", usd: 48, duration: "1 Year", website: "strongvpn.com" },
+            { name: "Surfshark VPN", price: "$53.73/27 Months", usd: 53.73, duration: "27 Months", website: "surfshark.com", unlimited: true },
+            { name: "Switch VPN", price: "$60/1 Year", usd: 60, duration: "1 Year", website: "switchvpn.net" },
+            { name: "TorGuard VPN", price: "$60/1 Year", usd: 60, duration: "1 Year", website: "torguard.net" },
+            { name: "Trust.Zone", price: "$56/2 Years", usd: 56, duration: "2 Years", website: "trust.zone" },
+            { name: "TunnelBear", price: "$48/1 Year", usd: 48, duration: "1 Year", website: "tunnelbear.com" },
+            { name: "Turbo VPN", price: "$90/27 Months", usd: 90, duration: "27 Months", website: "turbovpn.com" },
+            { name: "Unlocator", price: "$70/2 Years", usd: 70, duration: "2 Years", website: "unlocator.com" },
+            { name: "UTunnel.io", price: "$6/Month", usd: 6, duration: "Monthly", website: "utunnel.io" },
+            { name: "VeePN", price: "$56/28 Months", usd: 56, duration: "28 Months", website: "veepn.com" },
+            { name: "VPN Unlimited", price: "$60/1 Year", usd: 60, duration: "1 Year", website: "vpnunlimitedapp.com", note: "$162/3 Yrs" },
+            { name: "Vuze VPN", price: "$72/1 Year", usd: 72, duration: "1 Year", website: "vuzevpn.com" },
+            { name: "Vypr VPN", price: "$72/2 Years", usd: 72, duration: "2 Years", website: "vyprvpn.com" },
+            { name: "Windscribe", price: "$70/1 Year", usd: 70, duration: "1 Year", website: "windscribe.com" },
+            { name: "X VPN", price: "$70/2 Years", usd: 70, duration: "2 Years", website: "xvpn.io", note: "$3/Mo option" },
+            { name: "Zoog VPN", price: "$60/2 Years", usd: 60, duration: "2 Years", website: "zoogvpn.com" }
+        ];
+
+        // Sort alphabetically
+        vpnData.sort((a, b) => a.name.localeCompare(b.name));
+
+        function formatPKR(usd) {
+            const pkr = Math.round(usd * 280);
+            return 'Rs. ' + pkr.toLocaleString();
+        }
+
+        function formatUSD(usd) {
+            return '$' + usd.toFixed(2);
+        }
+
+        function populateTable(data) {
+            const tbody = document.getElementById('vpnTableBody');
+            const noResults = document.getElementById('noResults');
+            
+            tbody.innerHTML = '';
+            
+            if (data.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+            
+            data.forEach((vpn) => {
+                const row = document.createElement('tr');
+                row.className = 'hover-row transition-colors border-b border-wood-100 dark:border-wood-800 last:border-0';
+                
+                const unlimitedBadge = vpn.unlimited ? 
+                    '<span class="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">Unlimited</span>' : '';
+                
+                row.innerHTML = `
+                    <td class="p-4">
+                        <div class="font-semibold text-wood-900 dark:text-wood-100">${vpn.name}${unlimitedBadge}</div>
+                        ${vpn.note ? `<div class="text-xs text-wood-500 dark:text-wood-400 mt-1">${vpn.note}</div>` : ''}
+                    </td>
+                    <td class="p-4 text-wood-700 dark:text-wood-300 text-sm">${vpn.duration}</td>
+                    <td class="p-4 text-right font-mono font-medium text-wood-800 dark:text-wood-200">${formatUSD(vpn.usd)}</td>
+                    <td class="p-4 text-right font-mono font-bold text-green-700 dark:text-green-400 price-tag">${formatPKR(vpn.usd)}</td>
+                    <td class="p-4">
+                        <a href="https://${vpn.website}" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-1 text-wood-600 dark:text-wood-400 hover:text-wood-900 dark:hover:text-wood-200 transition-colors hover:underline decoration-wood-400">
+                            ${vpn.website}
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function filterTable() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = vpnData.filter(vpn => 
+                vpn.name.toLowerCase().includes(searchTerm) || 
+                vpn.website.toLowerCase().includes(searchTerm)
+            );
+            populateTable(filtered);
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        populateTable(vpnData);
+    </script>
+</body>
+</html>
